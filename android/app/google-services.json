@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "194439226940",
+    "project_id": "your-tickers",
+    "storage_bucket": "your-tickers.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:194439226940:android:2581446edf3d890b218539",
+        "android_client_info": {
+          "package_name": "com.your_tickers"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCS-8YnNON_eW1sQnN4ZLjewcTF4uqBR7k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
