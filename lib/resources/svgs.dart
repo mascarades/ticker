@@ -20,6 +20,7 @@ class Svgs {
   static const String kebab = 'assets/icons/kebab.svg';
   static const String left = 'assets/icons/left.svg';
   static const String loader = 'assets/icons/loader.svg';
+  static const String lock = 'assets/icons/lock.svg';
   static const String mail = 'assets/icons/mail.svg';
   static const String mailFilled = 'assets/icons/mail_filled.svg';
   static const String messageCircle = 'assets/icons/message_circle.svg';

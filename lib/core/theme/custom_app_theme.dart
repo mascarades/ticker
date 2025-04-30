@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomAppTheme {
-  static CustomColorTheme get _lightColorTheme => CustomColorTheme.lightColorTheme;
+  static const CustomColorTheme _lightColorTheme = CustomColorTheme.lightColorTheme;
 
   static ThemeData get customLightAppTheme => ThemeData(
         scaffoldBackgroundColor: _lightColorTheme.primaryBg,
@@ -15,6 +15,10 @@ class CustomAppTheme {
         iconTheme: IconThemeData(
           color: _lightColorTheme.primaryBg,
           size: 24.r,
+        ),
+        progressIndicatorTheme: ProgressIndicatorThemeData(
+          color: _lightColorTheme.primaryBrand1,
+          strokeWidth: 3,
         ),
         extensions: [
           _lightColorTheme,

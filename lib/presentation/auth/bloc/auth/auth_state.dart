@@ -1,0 +1,29 @@
+part of 'auth_bloc.dart';
+
+sealed class AuthState {
+  const AuthState();
+}
+
+class AuthInitial extends AuthState {
+  const AuthInitial();
+}
+
+class AuthLoading extends AuthState {
+  const AuthLoading();
+}
+
+class AuthSuccess extends AuthState {
+  const AuthSuccess();
+}
+
+class AuthFailure extends AuthState {
+  const AuthFailure({
+    required this.message,
+    required this.authType,
+  });
+
+  final String message;
+  final AuthType authType;
+}
+
+enum AuthType { google, apple }

@@ -1,0 +1,1 @@
+enum TickerStatus { inProgress, inactive }

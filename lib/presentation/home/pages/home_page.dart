@@ -1,7 +1,19 @@
-import 'package:custom_library/presentation/home/widgets/refresher.dart';
+import 'package:auto_route/auto_route.dart';
+import 'package:custom_library/core/di/locator.dart';
+import 'package:custom_library/core/extensions/custom_theme_extension.dart';
+import 'package:custom_library/core/router/app_router.gr.dart';
+import 'package:custom_library/domain/entities/ticker/ticker_entity.dart';
+import 'package:custom_library/presentation/home/cubit/home_cubit.dart';
+import 'package:custom_library/presentation/home/cubit/home_state.dart';
+import 'package:custom_library/presentation/home/widgets/floating_button.dart';
+import 'package:custom_library/presentation/home/widgets/ticker_tail.dart';
+import 'package:custom_library/presentation/widgets/custom_progress_indicator.dart';
 import 'package:custom_refresh_indicator/custom_refresh_indicator.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+@RoutePage()
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -12,175 +24,118 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final _controller = IndicatorController();
 
+  final _homeCubit = locator<HomeCubit>();
+
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
   }
 
+  Widget _buildHeader() {
+    return Container(
+      height: 78.r,
+      padding: EdgeInsets.symmetric(horizontal: 24.r),
+      child: Row(
+        children: [
+          Center(
+            child: Text(
+              'Your tickers',
+              style: context.textStyles.subtitleL.copyWith(fontSize: 30.sp),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSeparator() {
+    return Divider(
+      height: 1,
+      color: context.colors.mainTone400,
+      thickness: 1,
+    );
+  }
+
+  Widget _buildTicker(TickerEntity ticker) {
+    return TickerTail.fromTicker(
+      ticker: ticker,
+      onStartTap: () {},
+    );
+  }
+
+  Widget _buildBody(List<TickerEntity> tickers) {
+    if (tickers.isEmpty) {
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              'No tickers yet',
+              style: context.textStyles.subtitleL.copyWith(
+                fontSize: 20.sp,
+              ),
+            ),
+            SizedBox(height: 8.h),
+            Text(
+              'Create your first ticker 😎',
+              style: context.textStyles.bodyL.copyWith(
+                fontSize: 16.sp,
+              ),
+            ),
+            SizedBox(height: 100.h),
+          ],
+        ),
+      );
+    }
+
+    return ListView.separated(
+      padding: EdgeInsets.only(
+        left: 16.r,
+        right: 16.r,
+        bottom: MediaQuery.viewPaddingOf(context).bottom + 60,
+      ),
+      itemCount: tickers.length,
+      separatorBuilder: (_, __) => _buildSeparator(),
+      itemBuilder: (_, index) => _buildTicker(
+        tickers[index],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Home'),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,
+      floatingActionButton: SizedBox.square(
+        dimension: 64.r,
+        child: FloatingButton(
+          onPressed: () => context.router.push(AddTickerRoute()),
+        ),
       ),
       body: SafeArea(
-        child: IceCreamIndicator(
-          controller: _controller,
-          child: ExampleList(
-            physics: AlwaysScrollableScrollPhysics(
-              parent: ClampingWithOverscrollPhysics(state: _controller),
-            ),
-          ),
-          // child: ListView.builder(
-          //   physics: AlwaysScrollableScrollPhysics(
-          //       parent: ClampingWithOverscrollPhysics(
-          //     state: _controller,
-          //   )),
-          //   itemBuilder: (context, index) {
-          //     return ListTile(
-          //       title: Text('Item $index'),
-          //     );
-          //   },
-          //   itemCount: 10,
-          // ),
-        ),
-      ),
-    );
-  }
-}
-
-class ExampleList extends StatelessWidget {
-  final int itemCount;
-  final bool countElements;
-  final bool reverse;
-  final Color? backgroundColor;
-  final ScrollPhysics physics;
-  final Widget? leading;
-
-  const ExampleList({
-    super.key,
-    this.reverse = false,
-    this.countElements = false,
-    this.backgroundColor,
-    this.itemCount = 10,
-    this.physics = const AlwaysScrollableScrollPhysics(
-      parent: ClampingScrollPhysics(),
-    ),
-    this.leading,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: theme.scaffoldBackgroundColor,
-        boxShadow: const [
-          BoxShadow(
-            blurRadius: 2,
-            // color: Colors.black12,
-            color: Colors.white,
-            spreadRadius: 0.5,
-            offset: Offset(0.0, .0),
-          )
-        ],
-      ),
-      child: CustomScrollView(
-        physics: physics,
-        reverse: reverse,
-        slivers: [
-          if (leading != null && !reverse) SliverToBoxAdapter(child: leading!),
-          SliverList.separated(
-            itemBuilder: (BuildContext context, int index) => countElements
-                ? Element(
-                    child: Center(
-                      child: Text(
-                        "${index + 1}",
-                        style: const TextStyle(),
-                      ),
+        bottom: false,
+        child: Column(
+          children: [
+            _buildHeader(),
+            Expanded(
+              child: BlocBuilder<HomeCubit, HomeState>(
+                bloc: _homeCubit,
+                builder: (context, state) {
+                  return state.when(
+                    loading: () => CustomProgressIndicator(),
+                    error: () => const Center(
+                      child: Text('Error'),
                     ),
-                  )
-                : const Element(),
-            itemCount: itemCount,
-            separatorBuilder: (BuildContext context, int index) => Divider(
-              height: 0,
-              color: theme.colorScheme.surfaceContainer,
-              thickness: 1,
+                    success: _buildBody,
+                  );
+                },
+              ),
             ),
-          ),
-          if (leading != null && reverse) SliverToBoxAdapter(child: leading!),
-        ],
-      ),
-    );
-  }
-}
-
-class Element extends StatelessWidget {
-  final Widget? child;
-
-  const Element({super.key, this.child});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      alignment: Alignment.centerLeft,
-      padding: const EdgeInsets.all(20),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          AppCard(height: 80, width: 80, child: child),
-          const SizedBox(width: 20),
-          const Expanded(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                AppCard(height: 8, width: double.infinity),
-                AppCard(height: 8, width: double.infinity),
-                AppCard(height: 8, width: 200),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class AppCard extends StatelessWidget {
-  final Widget? child;
-  final double? width;
-  final double? height;
-  final EdgeInsets? margin;
-
-  const AppCard({
-    super.key,
-    this.width,
-    this.height,
-    this.child,
-    this.margin = const EdgeInsets.only(bottom: 10),
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Container(
-      margin: margin,
-      width: width,
-      height: height,
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainer,
-        border: Border.all(
-          color: theme.colorScheme.surfaceContainerHighest,
-        ),
-        borderRadius: const BorderRadius.all(
-          Radius.circular(10),
+          ],
         ),
       ),
-      child: child,
     );
   }
 }

@@ -1,3 +1,5 @@
+import 'package:custom_library/core/di/locator.dart';
+import 'package:custom_library/core/router/app_router.dart';
 import 'package:custom_library/core/theme/custom_app_theme.dart';
 import 'package:custom_library/presentation/auth/pages/auth_page.dart';
 import 'package:custom_library/firebase_options.dart';
@@ -11,11 +13,20 @@ Future<void> main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
+  await configureDependencies();
+
   runApp(const MainApp());
 }
 
-class MainApp extends StatelessWidget {
+class MainApp extends StatefulWidget {
   const MainApp({super.key});
+
+  @override
+  State<MainApp> createState() => _MainAppState();
+}
+
+class _MainAppState extends State<MainApp> {
+  final _appRouter = AppRouter();
 
   @override
   Widget build(BuildContext context) {
@@ -24,14 +35,9 @@ class MainApp extends StatelessWidget {
       splitScreenMode: true,
       designSize: const Size(393, 852),
       builder: (_, child) {
-        return MaterialApp(
+        return MaterialApp.router(
           theme: CustomAppTheme.customLightAppTheme,
-          home: GestureDetector(
-            onTap: () {
-              FocusScope.of(context).unfocus();
-            },
-            child: AuthPage(),
-          ),
+          routerConfig: _appRouter.config(),
         );
       },
     );

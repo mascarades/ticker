@@ -22,6 +22,7 @@ void main() {
     expect(File(Svgs.kebab).existsSync(), isTrue);
     expect(File(Svgs.left).existsSync(), isTrue);
     expect(File(Svgs.loader).existsSync(), isTrue);
+    expect(File(Svgs.lock).existsSync(), isTrue);
     expect(File(Svgs.mail).existsSync(), isTrue);
     expect(File(Svgs.mailFilled).existsSync(), isTrue);
     expect(File(Svgs.messageCircle).existsSync(), isTrue);

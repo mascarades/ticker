@@ -28,14 +28,14 @@ abstract class CustomElevatedButtonBase extends StatelessWidget {
   WidgetStateProperty<Color> _getBackgroundColor(BuildContext context) {
     Color getColor(Set<WidgetState> states) {
       if (states.contains(WidgetState.disabled)) {
-        return context.colors.mainTone300;
+        return backgroundDisableColor(context);
       }
 
       if (states.contains(WidgetState.pressed)) {
-        return context.colors.primaryBrand2;
+        return backgroundPressedColor(context);
       }
 
-      return context.colors.primaryBrand1;
+      return backgroundColor(context);
     }
 
     return WidgetStateProperty.resolveWith(getColor);
