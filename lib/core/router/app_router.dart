@@ -11,5 +11,6 @@ class AppRouter extends RootStackRouter {
         AutoRoute(page: LoginRoute.page),
         AutoRoute(page: HomeRoute.page),
         AutoRoute(page: AddTickerRoute.page),
+        AutoRoute(page: ActiveTickerRoute.page)
       ];
 }

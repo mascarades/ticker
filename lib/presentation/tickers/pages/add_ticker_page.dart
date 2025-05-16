@@ -5,13 +5,12 @@ import 'package:custom_library/domain/entities/ticker/ticker_template_entity.dar
 import 'package:custom_library/presentation/tickers/cubit/add_ticker_cubit.dart';
 import 'package:custom_library/presentation/tickers/cubit/add_ticker_state.dart';
 import 'package:custom_library/presentation/tickers/widgets/add_ticker_form.dart';
-import 'package:custom_library/presentation/tickers/widgets/ticker_color_picker.dart';
+import 'package:custom_library/presentation/tickers/widgets/select_emoji_bottom_sheet.dart';
 import 'package:custom_library/presentation/tickers/widgets/ticker_duration_picker.dart';
 import 'package:custom_library/presentation/widgets/buttons/custom_cta_button.dart';
 import 'package:custom_library/presentation/widgets/custom_app_bar.dart';
 import 'package:custom_library/presentation/widgets/text_fields/custom_reactive_text_field.dart';
 import 'package:custom_library/resources/resources.dart';
-import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -31,6 +30,25 @@ class _AddTickerPageState extends State<AddTickerPage> {
   final _form = AddTickerForm();
   final cubit = locator<AddTickerCubit>();
 
+  Future<void> _pickEmoji() async {
+    final emoji = await SelectEmojiBottomSheet.show(
+      context: context,
+      color: _form.colorControl.value,
+      emoji: _form.emojiControl.value,
+    );
+
+    final emojiName = emoji?.name;
+    final emojiColor = emoji?.color;
+
+    if (emojiName != null) {
+      _form.setEmoji(emojiName);
+    }
+
+    if (emojiColor != null) {
+      _form.setColor(emojiColor);
+    }
+  }
+
   Future<void> _showDialog() async {
     Duration duration = _form.durationControl.value ?? _form.initialDuration;
     await showCupertinoModalPopup<void>(
@@ -45,9 +63,6 @@ class _AddTickerPageState extends State<AddTickerPage> {
             data: CupertinoThemeData(
               textTheme: CupertinoTextThemeData(
                 dateTimePickerTextStyle: context.textStyles.bodyS,
-                // pickerTextStyle: context.textStyles.captionL.copyWith(
-                //   color: context.colors.primaryContent,
-                // ),
                 actionTextStyle: context.textStyles.captionL.copyWith(
                   color: context.colors.primaryContent,
                 ),
@@ -75,92 +90,71 @@ class _AddTickerPageState extends State<AddTickerPage> {
   }
 
   Widget _buildEmojiButton() {
-    return Center(
-      child: Stack(
-        alignment: Alignment.bottomRight,
-        children: [
-          SizedBox.square(
-            dimension: 70.r,
-            child: ReactiveValueListenableBuilder<Color?>(
-              formControl: _form.colorControl,
-              builder: (_, colorControl, __) {
-                return DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: colorControl.value ?? context.colors.mainTone400,
-                    shape: BoxShape.circle,
+    return GestureDetector(
+      onTap: _pickEmoji,
+      child: Center(
+        child: ReactiveValueListenableBuilder<String?>(
+            formControl: _form.emojiControl,
+            child: Icon(
+              Icons.emoji_emotions,
+              color: context.colors.mainTone800,
+            ),
+            builder: (context, emojiControl, child) {
+              final emoji = emojiControl.value;
+
+              if (emoji != null) {
+                child = Text(
+                  emoji,
+                  style: TextStyle(
+                    fontSize: 35.r,
                   ),
-                  child: Center(
-                    child: Icon(
-                      Icons.emoji_emotions,
-                      color: context.colors.mainTone800,
+                  textAlign: TextAlign.center,
+                );
+              }
+
+              return Stack(
+                alignment: Alignment.bottomRight,
+                children: [
+                  SizedBox.square(
+                    dimension: 70.r,
+                    child: ReactiveValueListenableBuilder<Color?>(
+                      formControl: _form.colorControl,
+                      builder: (_, colorControl, __) {
+                        return DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: colorControl.value ?? context.colors.mainTone400,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Center(
+                            child: child,
+                          ),
+                        );
+                      },
                     ),
                   ),
-                  // child: Center(
-                  //   child: Text(
-                  //     '😏',
-                  //     style: TextStyle(
-                  //       fontSize: 40.r,
-                  //       color: context.colors.primaryBg,
-                  //     ),
-                  //     // textAlign: TextAlign.center,
-                  //   ),
-                  // ),
-                );
-              },
-            ),
-          ),
-          SizedBox.square(
-            dimension: 24.r,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: context.colors.primaryBrand1,
-                shape: BoxShape.circle,
-              ),
-              child: Padding(
-                padding: EdgeInsets.all(2.r),
-                child: SvgPicture.asset(
-                  Svgs.plus,
-                  colorFilter: ColorFilter.mode(
-                    context.colors.primaryBg,
-                    BlendMode.srcIn,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _emojiPicker() {
-    return EmojiPicker(
-      // onEmojiSelected: (Category category, Emoji emoji) {
-      //   // Do something when emoji is tapped (optional)
-      // },
-      onBackspacePressed: () {
-        // Do something when the user taps the backspace button (optional)
-        // Set it to null to hide the Backspace-Button
-      },
-      // textEditingController:
-      //     textEditingController, // pass here the same [TextEditingController] that is connected to your input field, usually a [TextFormField]
-      config: Config(
-        height: 256,
-        // : const Color(0xFFF2F2F2),
-        checkPlatformCompatibility: true,
-        emojiViewConfig: EmojiViewConfig(
-            // Issue: https://github.com/flutter/flutter/issues/28894
-            // emojiSizeMax: 28 * (foundation.defaultTargetPlatform == TargetPlatform.iOS ? 1.20 : 1.0),
-            ),
-        viewOrderConfig: const ViewOrderConfig(
-          top: EmojiPickerItem.categoryBar,
-          middle: EmojiPickerItem.emojiView,
-          bottom: EmojiPickerItem.searchBar,
-        ),
-        skinToneConfig: const SkinToneConfig(),
-        categoryViewConfig: const CategoryViewConfig(),
-        bottomActionBarConfig: const BottomActionBarConfig(),
-        searchViewConfig: const SearchViewConfig(),
+                  if (emoji == null)
+                    SizedBox.square(
+                      dimension: 24.r,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: context.colors.primaryBrand1,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Padding(
+                          padding: EdgeInsets.all(2.r),
+                          child: SvgPicture.asset(
+                            Svgs.plus,
+                            colorFilter: ColorFilter.mode(
+                              context.colors.primaryBg,
+                              BlendMode.srcIn,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            }),
       ),
     );
   }
@@ -185,9 +179,9 @@ class _AddTickerPageState extends State<AddTickerPage> {
                     ? () => cubit.createTicker(
                           TickerTemplateEntity(
                             title: _form.titleControl.value!,
-                            emoji: _form.emojiControl.value!,
                             duration: _form.durationControl.value!,
-                            tickerColor: _form.colorControl.value!,
+                            emoji: _form.emojiControl.value,
+                            tickerColor: _form.colorControl.value,
                             description: _form.descriptionControl.value,
                           ),
                         )
@@ -224,7 +218,6 @@ class _AddTickerPageState extends State<AddTickerPage> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            // CustomReactiveTextField(formControl: formControl),
                             _buildEmojiButton(),
                             SizedBox(
                               height: 16.r,
@@ -239,7 +232,6 @@ class _AddTickerPageState extends State<AddTickerPage> {
                             SizedBox(
                               height: 16.r,
                             ),
-
                             CustomReactiveTextField(
                               hintText: 'Ticker description',
                               maxLines: null,
@@ -259,18 +251,7 @@ class _AddTickerPageState extends State<AddTickerPage> {
                             SizedBox(
                               height: 16.r,
                             ),
-                            TickerColorPicker(
-                              onColorSelected: (color) {
-                                if (color != null) {
-                                  _form.setColor(color);
-                                }
-                              },
-                            ),
-                            SizedBox(
-                              height: 16.r,
-                            ),
                             Spacer(),
-
                             _buildButton(),
                             SizedBox(
                               height: 16.r,

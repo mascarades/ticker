@@ -1,3 +1,4 @@
+import 'package:custom_library/core/extensions/custom_theme_extension.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -29,42 +30,55 @@ class _TickerColorPickerState extends State<TickerColorPicker> {
 
   Color? selectedColor;
 
-  @override
-  Widget build(BuildContext context) {
-    return Wrap(
-      alignment: WrapAlignment.center,
-      spacing: 12.r,
-      runSpacing: 12.r,
-      children: [
-        for (final color in _prickerColors)
-          GestureDetector(
-            onTap: () {
-              setState(() {
-                selectedColor = color;
-              });
-              widget.onColorSelected(color);
-            },
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Container(
-                  width: 55.r,
-                  height: 55.r,
-                  decoration: BoxDecoration(
-                    color: color,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                if (selectedColor == color)
-                  Icon(
-                    CupertinoIcons.check_mark,
-                    color: CupertinoColors.white,
-                    size: 24.r,
-                  ),
-              ],
+  Widget _colorBuilder(BuildContext context, int index) {
+    final color = _prickerColors[index];
+    final circleSize = 35.r;
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          selectedColor = color;
+        });
+        widget.onColorSelected(color);
+      },
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(
+            width: circleSize,
+            height: circleSize,
+            decoration: BoxDecoration(
+              color: color,
+              shape: BoxShape.circle,
             ),
           ),
-      ],
+          if (selectedColor == color)
+            Icon(
+              CupertinoIcons.check_mark,
+              color: CupertinoColors.white,
+              size: circleSize * 0.5,
+            ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: context.colors.mainTone400,
+        borderRadius: BorderRadius.circular(8.r),
+      ),
+      child: SizedBox(
+        height: 55.r,
+        child: ListView.separated(
+          padding: EdgeInsets.symmetric(horizontal: 8.r),
+          scrollDirection: Axis.horizontal,
+          itemCount: _prickerColors.length,
+          itemBuilder: _colorBuilder,
+          separatorBuilder: (context, index) => SizedBox(width: 8.r),
+        ),
+      ),
     );
   }
 }

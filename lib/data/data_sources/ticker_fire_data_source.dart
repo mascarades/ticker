@@ -37,7 +37,7 @@ class TickerFireDataSource {
       'title': ticker.title,
       'emoji': ticker.emoji,
       'description': ticker.description,
-      'color': ticker.tickerColor.toARGB32(),
+      'color': ticker.tickerColor?.toARGB32(),
       'duration': ticker.duration.inSeconds,
     };
     await _userReference.collection('tickers').doc(tickerId).update(tickerData);
@@ -52,7 +52,7 @@ class TickerFireDataSource {
       'title': ticker.title,
       'emoji': ticker.emoji,
       'description': ticker.description,
-      'color': ticker.tickerColor.toARGB32(),
+      'color': ticker.tickerColor?.toARGB32(),
       'duration': ticker.duration.inSeconds,
     };
     return _userReference.collection('tickers').add(tickerData);
@@ -114,7 +114,7 @@ class TickerFireDataSource {
           name: data['title'],
           executions: executions,
           emoji: data['emoji'],
-          tickerColor: Color(data['color']),
+          tickerColor: data['color'] != null ? Color(data['color']) : null,
           description: data['description'],
           duration: Duration(
             seconds: data['duration'],

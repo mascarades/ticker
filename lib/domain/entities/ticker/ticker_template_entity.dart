@@ -2,9 +2,9 @@ import 'dart:ui';
 
 class TickerTemplateEntity {
   final String title;
-  final String emoji;
+  final String? emoji;
   final String? description;
-  final Color tickerColor;
+  final Color? tickerColor;
   final Duration duration;
 
   const TickerTemplateEntity({

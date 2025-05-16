@@ -16,6 +16,7 @@ class CustomColorTheme extends ThemeExtension<CustomColorTheme> {
     required this.mainTone500,
     required this.mainTone400,
     required this.mainTone300,
+    required this.customDarkGray,
   });
 
   final Color primaryContent;
@@ -35,6 +36,9 @@ class CustomColorTheme extends ThemeExtension<CustomColorTheme> {
   final Color mainTone400;
   final Color mainTone300;
 
+  /// Light Color Theme: Color(0xFF3C3C3C)
+  final Color customDarkGray;
+
   static const CustomColorTheme lightColorTheme = CustomColorTheme(
     primaryContent: Color(0xFF090909),
     primaryBg: Color(0xFFFFFFFF),
@@ -50,6 +54,7 @@ class CustomColorTheme extends ThemeExtension<CustomColorTheme> {
     mainTone500: Color(0xFFEBEBEB),
     mainTone400: Color(0xFFF5F5F5),
     mainTone300: Color(0xFFFAFAFA),
+    customDarkGray: Color(0xFF3C3C3C),
   );
 
   @override
@@ -68,6 +73,7 @@ class CustomColorTheme extends ThemeExtension<CustomColorTheme> {
     Color? mainTone500,
     Color? mainTone400,
     Color? mainTone300,
+    Color? customDarkGray,
   }) {
     return CustomColorTheme(
       primaryContent: primaryContent ?? this.primaryContent,
@@ -84,6 +90,7 @@ class CustomColorTheme extends ThemeExtension<CustomColorTheme> {
       mainTone500: mainTone500 ?? this.mainTone500,
       mainTone400: mainTone400 ?? this.mainTone400,
       mainTone300: mainTone300 ?? this.mainTone300,
+      customDarkGray: customDarkGray ?? this.customDarkGray,
     );
   }
 
@@ -111,6 +118,7 @@ class CustomColorTheme extends ThemeExtension<CustomColorTheme> {
       mainTone500: Color.lerp(mainTone500, other.mainTone500, t)!,
       mainTone400: Color.lerp(mainTone400, other.mainTone400, t)!,
       mainTone300: Color.lerp(mainTone300, other.mainTone300, t)!,
+      customDarkGray: Color.lerp(customDarkGray, other.customDarkGray, t)!,
     );
   }
 }

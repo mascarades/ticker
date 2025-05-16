@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:custom_library/domain/entities/ticker/ticker_info.dart';
 
 class TickerEntity extends TickerInfo {
@@ -5,11 +6,17 @@ class TickerEntity extends TickerInfo {
     required super.id,
     required super.name,
     required super.executions,
-    required this.duration,
     required super.description,
     required super.emoji,
     required super.tickerColor,
+    required this.duration,
   });
 
   final Duration duration;
+}
+
+extension TickerEntityExtension on TickerEntity {
+  DateTime? get endOfActiveTicker {
+    return executions.lastOrNull?.endedAt;
+  }
 }

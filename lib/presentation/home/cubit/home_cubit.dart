@@ -24,4 +24,12 @@ class HomeCubit extends Cubit<HomeState> {
       (tickets) => emit(HomeState.success(tickets)),
     );
   }
+
+  Future<void> deleteTicker(String id) async {
+    final tickerResult = await _tickerRepository.deleteTicker(id);
+    tickerResult.fold(
+      () {},
+      (failure) => emit(HomeState.error()),
+    );
+  }
 }

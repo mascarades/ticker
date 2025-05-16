@@ -7,6 +7,7 @@ import 'package:custom_library/presentation/home/cubit/home_cubit.dart';
 import 'package:custom_library/presentation/home/cubit/home_state.dart';
 import 'package:custom_library/presentation/home/widgets/floating_button.dart';
 import 'package:custom_library/presentation/home/widgets/ticker_tail.dart';
+import 'package:custom_library/presentation/widgets/custom_alert_dialog.dart';
 import 'package:custom_library/presentation/widgets/custom_progress_indicator.dart';
 import 'package:custom_refresh_indicator/custom_refresh_indicator.dart';
 import 'package:flutter/material.dart';
@@ -61,6 +62,17 @@ class _HomePageState extends State<HomePage> {
     return TickerTail.fromTicker(
       ticker: ticker,
       onStartTap: () {},
+      onDeleteTicker: () => _homeCubit.deleteTicker(ticker.id),
+      onEditTicker: () {},
+      onViewTicker: () {},
+      onTap: () => CustomAlertDialog.show(
+        context: context,
+        title: 'Start ticker',
+        content: 'Are you sure you want to start ${ticker.name}?',
+        confirmText: 'Yes',
+        cancelText: 'No',
+        onConfirm: () => context.router.push(ActiveTickerRoute(entity: ticker)),
+      ),
     );
   }
 

@@ -11,12 +11,7 @@ class AddTickerForm extends FormGroup {
                 Validators.required,
               ],
             ),
-            emojiKey: FormControl<String>(
-              value: '😏',
-              validators: [
-                Validators.required,
-              ],
-            ),
+            emojiKey: FormControl<String>(),
             descriptionKey: FormControl<String>(),
             colorKey: FormControl<Color>(),
             durationKey: FormControl<Duration>(value: _initialDuration),
