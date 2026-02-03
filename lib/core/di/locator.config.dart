@@ -16,10 +16,13 @@ import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
 import '../../data/data_sources/ticker_fire_data_source.dart' as _i719;
+import '../../data/repositorues/achievements_repositoy.dart' as _i759;
 import '../../data/repositorues/auth_repository.dart' as _i675;
 import '../../data/repositorues/ticker_repository.dart' as _i443;
+import '../../domain/repositories/achievement_repository.dart' as _i816;
 import '../../domain/repositories/auth_repository.dart' as _i1073;
 import '../../domain/repositories/ticker_repositpry.dart' as _i948;
+import '../../presentation/achievements/bloc/achievements_bloc.dart' as _i67;
 import '../../presentation/auth/bloc/auth/auth_bloc.dart' as _i329;
 import '../../presentation/auth/bloc/welcome_bloc/welcome_bloc.dart' as _i727;
 import '../../presentation/home/cubit/home_cubit.dart' as _i288;
@@ -46,6 +49,10 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i59.FirebaseAuth>(() => registerModule.firebaseAuth);
     gh.singleton<_i974.FirebaseFirestore>(
         () => registerModule.firebaseFirestore);
+    gh.lazySingleton<_i816.AchievementRepository>(
+        () => _i759.AchievementsRepositoryImpl());
+    gh.factory<_i67.AchievementsBloc>(() => _i67.AchievementsBloc(
+        achievementRepository: gh<_i816.AchievementRepository>()));
     gh.lazySingleton<_i1073.AuthRepository>(() => _i675.AuthRepositoryImpl());
     gh.lazySingleton<_i719.TickerFireDataSource>(
         () => _i719.TickerFireDataSource(

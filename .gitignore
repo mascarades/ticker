@@ -43,3 +43,9 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Generated code
+*.g.dart
+*.mocks.dart
+*.freezed.dart
+*.config.dart

@@ -10,4 +10,16 @@ class TickerModel extends TickerEntity {
     required super.emoji,
     required super.tickerColor,
   });
+
+  factory TickerModel.fromEntity(TickerEntity entity) {
+    return TickerModel(
+      id: entity.id,
+      name: entity.name,
+      executions: entity.executions,
+      duration: entity.duration,
+      description: entity.description,
+      emoji: entity.emoji,
+      tickerColor: entity.tickerColor,
+    );
+  }
 }

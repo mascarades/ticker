@@ -18,3 +18,17 @@ class UserModel extends UserEntity {
     );
   }
 }
+
+// Future<Map<K, List<Result<V>>>> handleRequests<K, V>(
+//   Map<K, List<Future<V> Function()>> requests,
+// ) async {
+//   final futures = requests.entries.map((entry) async {
+//     final results = await Future.wait(
+//       entry.value.map((func) => func().handleResult()),
+//     );
+//     return MapEntry(entry.key, results);
+//   });
+
+//   final results = await Future.wait(futures);
+//   return Map.fromEntries(results);
+// }

@@ -9,6 +9,11 @@ abstract class TickerRepository {
   Future<Option<Failure>> updateTicker(TickerEntity ticker);
   Future<Option<Failure>> deleteTicker(String tickerId);
 
+  Future<Option<Failure>> startTickerExecution({
+    required TickerEntity ticker,
+    required DateTime startedAt,
+  });
+
   Stream<List<TickerEntity>> get tickersStream;
   List<TickerEntity> get tickers;
 }

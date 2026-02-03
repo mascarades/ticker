@@ -36,7 +36,8 @@ class _SplashScreenState extends State<SplashScreen> {
             return;
           }
           if (state.isAuthed) {
-            context.router.replace(HomeRoute());
+            // context.router.replace(HomeRoute());
+            context.router.replace(AchievementRoute());
           } else {
             context.router.replace(AuthRoute());
           }

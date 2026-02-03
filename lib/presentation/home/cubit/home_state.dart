@@ -9,4 +9,5 @@ class HomeState with _$HomeState {
   const factory HomeState.loading() = HomeLoading;
   const factory HomeState.error() = HomeError;
   const factory HomeState.success(final List<TickerEntity> tickets) = HomeSuccess;
+  const factory HomeState.activeTicker(final TickerEntity activeTicker) = HomeActiveTicker;
 }

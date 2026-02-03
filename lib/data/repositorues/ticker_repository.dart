@@ -1,5 +1,6 @@
 import 'package:custom_library/core/errors/failure.dart';
 import 'package:custom_library/data/data_sources/ticker_fire_data_source.dart';
+import 'package:custom_library/data/models/tickers/ticker_model.dart';
 import 'package:custom_library/data/models/tickers/ticker_template_model.dart';
 import 'package:custom_library/domain/entities/ticker/ticker_entity.dart';
 import 'package:custom_library/domain/entities/ticker/ticker_info.dart';
@@ -48,6 +49,19 @@ class TickerRepositoryImpl extends TickerRepository {
   Future<Option<Failure>> updateTicker(TickerInfo ticker) {
     // TODO: implement updateTicker
     throw UnimplementedError();
+  }
+
+  @override
+  Future<Option<Failure>> startTickerExecution({required TickerEntity ticker, required DateTime startedAt}) async {
+    try {
+      await _dataSource.startTickerExecution(
+        ticker: TickerModel.fromEntity(ticker),
+        startedAt: startedAt,
+      );
+      return Option.none();
+    } catch (error) {
+      return Option.of(NetworkFailure(error: error.toString()));
+    }
   }
 
   @override

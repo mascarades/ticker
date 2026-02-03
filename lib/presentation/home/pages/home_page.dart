@@ -52,6 +52,8 @@ class _HomePageState extends State<HomePage> {
 
   Widget _buildSeparator() {
     return Divider(
+      endIndent: 16.r,
+      indent: 16.r,
       height: 1,
       color: context.colors.mainTone400,
       thickness: 1,
@@ -104,8 +106,6 @@ class _HomePageState extends State<HomePage> {
 
     return ListView.separated(
       padding: EdgeInsets.only(
-        left: 16.r,
-        right: 16.r,
         bottom: MediaQuery.viewPaddingOf(context).bottom + 60,
       ),
       itemCount: tickers.length,
@@ -116,14 +116,27 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  void tickersListener(BuildContext context, HomeState state) {
+    state.whenOrNull(
+      activeTicker: (activeTicker) => context.router.push(
+        ActiveTickerRoute(entity: activeTicker),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,
-      floatingActionButton: SizedBox.square(
-        dimension: 64.r,
-        child: FloatingButton(
-          onPressed: () => context.router.push(AddTickerRoute()),
+      floatingActionButton: Padding(
+        padding: EdgeInsets.only(
+          bottom: 16.r,
+        ),
+        child: SizedBox.square(
+          dimension: 64.r,
+          child: FloatingButton(
+            onPressed: () => context.router.push(AddTickerRoute()),
+          ),
         ),
       ),
       body: SafeArea(
@@ -132,11 +145,13 @@ class _HomePageState extends State<HomePage> {
           children: [
             _buildHeader(),
             Expanded(
-              child: BlocBuilder<HomeCubit, HomeState>(
+              child: BlocConsumer<HomeCubit, HomeState>(
+                listener: tickersListener,
                 bloc: _homeCubit,
                 builder: (context, state) {
                   return state.when(
                     loading: () => CustomProgressIndicator(),
+                    activeTicker: (_) => CustomProgressIndicator(),
                     error: () => const Center(
                       child: Text('Error'),
                     ),

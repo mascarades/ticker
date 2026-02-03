@@ -1,5 +1,6 @@
 import 'package:custom_library/core/extensions/custom_theme_extension.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 abstract class CustomElevatedButtonBase extends StatelessWidget {
   const CustomElevatedButtonBase({
@@ -74,9 +75,10 @@ abstract class CustomElevatedButtonBase extends StatelessWidget {
       style: ButtonStyle(
         textStyle: WidgetStateProperty.all(context.textStyles.buttonM),
         backgroundColor: _getBackgroundColor(context),
+        overlayColor: WidgetStateProperty.all<Color>(Colors.transparent),
         foregroundColor: _getForegroundColor(context),
         elevation: WidgetStateProperty.all<double>(0),
-        fixedSize: WidgetStateProperty.all<Size>(const Size(double.infinity, 67)),
+        fixedSize: WidgetStateProperty.all<Size>(Size(double.infinity, 67.r)),
       ),
       child: _buildChild(context),
     );

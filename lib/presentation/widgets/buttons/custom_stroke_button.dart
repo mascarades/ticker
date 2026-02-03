@@ -70,7 +70,7 @@ class CustomStrokeButton extends StatelessWidget {
         foregroundColor: _getForegroundColor(context),
         side: _getBorderSide(context),
         textStyle: WidgetStatePropertyAll(context.textStyles.buttonM),
-        fixedSize: WidgetStateProperty.all<Size>(const Size(double.infinity, 67)),
+        fixedSize: WidgetStateProperty.all<Size>(Size(double.infinity, 67.r)),
       ),
       child: child,
     );

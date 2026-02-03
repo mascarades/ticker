@@ -29,6 +29,18 @@ class TickerFireDataSource {
         ),
       );
 
+  Future<void> startTickerExecution({
+    required TickerModel ticker,
+    required DateTime startedAt,
+  }) async {
+    final executionData = {
+      'startedAt': Timestamp.fromDate(startedAt),
+      'endedAt': Timestamp.fromDate(startedAt.add(ticker.duration)),
+    };
+
+    await _userReference.collection('tickers').doc(ticker.id).collection('executions').add(executionData);
+  }
+
   Future<void> updateTicker({
     required String tickerId,
     required TickerTemplateModel ticker,

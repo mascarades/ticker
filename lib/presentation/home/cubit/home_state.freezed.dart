@@ -21,6 +21,7 @@ mixin _$HomeState {
     required TResult Function() loading,
     required TResult Function() error,
     required TResult Function(List<TickerEntity> tickets) success,
+    required TResult Function(TickerEntity activeTicker) activeTicker,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -28,6 +29,7 @@ mixin _$HomeState {
     TResult? Function()? loading,
     TResult? Function()? error,
     TResult? Function(List<TickerEntity> tickets)? success,
+    TResult? Function(TickerEntity activeTicker)? activeTicker,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -35,6 +37,7 @@ mixin _$HomeState {
     TResult Function()? loading,
     TResult Function()? error,
     TResult Function(List<TickerEntity> tickets)? success,
+    TResult Function(TickerEntity activeTicker)? activeTicker,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -43,6 +46,7 @@ mixin _$HomeState {
     required TResult Function(HomeLoading value) loading,
     required TResult Function(HomeError value) error,
     required TResult Function(HomeSuccess value) success,
+    required TResult Function(HomeActiveTicker value) activeTicker,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -50,6 +54,7 @@ mixin _$HomeState {
     TResult? Function(HomeLoading value)? loading,
     TResult? Function(HomeError value)? error,
     TResult? Function(HomeSuccess value)? success,
+    TResult? Function(HomeActiveTicker value)? activeTicker,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -57,6 +62,7 @@ mixin _$HomeState {
     TResult Function(HomeLoading value)? loading,
     TResult Function(HomeError value)? error,
     TResult Function(HomeSuccess value)? success,
+    TResult Function(HomeActiveTicker value)? activeTicker,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -126,6 +132,7 @@ class _$HomeLoadingImpl extends HomeLoading {
     required TResult Function() loading,
     required TResult Function() error,
     required TResult Function(List<TickerEntity> tickets) success,
+    required TResult Function(TickerEntity activeTicker) activeTicker,
   }) {
     return loading();
   }
@@ -136,6 +143,7 @@ class _$HomeLoadingImpl extends HomeLoading {
     TResult? Function()? loading,
     TResult? Function()? error,
     TResult? Function(List<TickerEntity> tickets)? success,
+    TResult? Function(TickerEntity activeTicker)? activeTicker,
   }) {
     return loading?.call();
   }
@@ -146,6 +154,7 @@ class _$HomeLoadingImpl extends HomeLoading {
     TResult Function()? loading,
     TResult Function()? error,
     TResult Function(List<TickerEntity> tickets)? success,
+    TResult Function(TickerEntity activeTicker)? activeTicker,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -160,6 +169,7 @@ class _$HomeLoadingImpl extends HomeLoading {
     required TResult Function(HomeLoading value) loading,
     required TResult Function(HomeError value) error,
     required TResult Function(HomeSuccess value) success,
+    required TResult Function(HomeActiveTicker value) activeTicker,
   }) {
     return loading(this);
   }
@@ -170,6 +180,7 @@ class _$HomeLoadingImpl extends HomeLoading {
     TResult? Function(HomeLoading value)? loading,
     TResult? Function(HomeError value)? error,
     TResult? Function(HomeSuccess value)? success,
+    TResult? Function(HomeActiveTicker value)? activeTicker,
   }) {
     return loading?.call(this);
   }
@@ -180,6 +191,7 @@ class _$HomeLoadingImpl extends HomeLoading {
     TResult Function(HomeLoading value)? loading,
     TResult Function(HomeError value)? error,
     TResult Function(HomeSuccess value)? success,
+    TResult Function(HomeActiveTicker value)? activeTicker,
     required TResult orElse(),
   }) {
     if (loading != null) {
@@ -238,6 +250,7 @@ class _$HomeErrorImpl extends HomeError {
     required TResult Function() loading,
     required TResult Function() error,
     required TResult Function(List<TickerEntity> tickets) success,
+    required TResult Function(TickerEntity activeTicker) activeTicker,
   }) {
     return error();
   }
@@ -248,6 +261,7 @@ class _$HomeErrorImpl extends HomeError {
     TResult? Function()? loading,
     TResult? Function()? error,
     TResult? Function(List<TickerEntity> tickets)? success,
+    TResult? Function(TickerEntity activeTicker)? activeTicker,
   }) {
     return error?.call();
   }
@@ -258,6 +272,7 @@ class _$HomeErrorImpl extends HomeError {
     TResult Function()? loading,
     TResult Function()? error,
     TResult Function(List<TickerEntity> tickets)? success,
+    TResult Function(TickerEntity activeTicker)? activeTicker,
     required TResult orElse(),
   }) {
     if (error != null) {
@@ -272,6 +287,7 @@ class _$HomeErrorImpl extends HomeError {
     required TResult Function(HomeLoading value) loading,
     required TResult Function(HomeError value) error,
     required TResult Function(HomeSuccess value) success,
+    required TResult Function(HomeActiveTicker value) activeTicker,
   }) {
     return error(this);
   }
@@ -282,6 +298,7 @@ class _$HomeErrorImpl extends HomeError {
     TResult? Function(HomeLoading value)? loading,
     TResult? Function(HomeError value)? error,
     TResult? Function(HomeSuccess value)? success,
+    TResult? Function(HomeActiveTicker value)? activeTicker,
   }) {
     return error?.call(this);
   }
@@ -292,6 +309,7 @@ class _$HomeErrorImpl extends HomeError {
     TResult Function(HomeLoading value)? loading,
     TResult Function(HomeError value)? error,
     TResult Function(HomeSuccess value)? success,
+    TResult Function(HomeActiveTicker value)? activeTicker,
     required TResult orElse(),
   }) {
     if (error != null) {
@@ -385,6 +403,7 @@ class _$HomeSuccessImpl extends HomeSuccess {
     required TResult Function() loading,
     required TResult Function() error,
     required TResult Function(List<TickerEntity> tickets) success,
+    required TResult Function(TickerEntity activeTicker) activeTicker,
   }) {
     return success(tickets);
   }
@@ -395,6 +414,7 @@ class _$HomeSuccessImpl extends HomeSuccess {
     TResult? Function()? loading,
     TResult? Function()? error,
     TResult? Function(List<TickerEntity> tickets)? success,
+    TResult? Function(TickerEntity activeTicker)? activeTicker,
   }) {
     return success?.call(tickets);
   }
@@ -405,6 +425,7 @@ class _$HomeSuccessImpl extends HomeSuccess {
     TResult Function()? loading,
     TResult Function()? error,
     TResult Function(List<TickerEntity> tickets)? success,
+    TResult Function(TickerEntity activeTicker)? activeTicker,
     required TResult orElse(),
   }) {
     if (success != null) {
@@ -419,6 +440,7 @@ class _$HomeSuccessImpl extends HomeSuccess {
     required TResult Function(HomeLoading value) loading,
     required TResult Function(HomeError value) error,
     required TResult Function(HomeSuccess value) success,
+    required TResult Function(HomeActiveTicker value) activeTicker,
   }) {
     return success(this);
   }
@@ -429,6 +451,7 @@ class _$HomeSuccessImpl extends HomeSuccess {
     TResult? Function(HomeLoading value)? loading,
     TResult? Function(HomeError value)? error,
     TResult? Function(HomeSuccess value)? success,
+    TResult? Function(HomeActiveTicker value)? activeTicker,
   }) {
     return success?.call(this);
   }
@@ -439,6 +462,7 @@ class _$HomeSuccessImpl extends HomeSuccess {
     TResult Function(HomeLoading value)? loading,
     TResult Function(HomeError value)? error,
     TResult Function(HomeSuccess value)? success,
+    TResult Function(HomeActiveTicker value)? activeTicker,
     required TResult orElse(),
   }) {
     if (success != null) {
@@ -459,5 +483,161 @@ abstract class HomeSuccess extends HomeState {
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$HomeSuccessImplCopyWith<_$HomeSuccessImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$HomeActiveTickerImplCopyWith<$Res> {
+  factory _$$HomeActiveTickerImplCopyWith(_$HomeActiveTickerImpl value,
+          $Res Function(_$HomeActiveTickerImpl) then) =
+      __$$HomeActiveTickerImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({TickerEntity activeTicker});
+}
+
+/// @nodoc
+class __$$HomeActiveTickerImplCopyWithImpl<$Res>
+    extends _$HomeStateCopyWithImpl<$Res, _$HomeActiveTickerImpl>
+    implements _$$HomeActiveTickerImplCopyWith<$Res> {
+  __$$HomeActiveTickerImplCopyWithImpl(_$HomeActiveTickerImpl _value,
+      $Res Function(_$HomeActiveTickerImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of HomeState
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? activeTicker = null,
+  }) {
+    return _then(_$HomeActiveTickerImpl(
+      null == activeTicker
+          ? _value.activeTicker
+          : activeTicker // ignore: cast_nullable_to_non_nullable
+              as TickerEntity,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$HomeActiveTickerImpl extends HomeActiveTicker {
+  const _$HomeActiveTickerImpl(this.activeTicker) : super._();
+
+  @override
+  final TickerEntity activeTicker;
+
+  @override
+  String toString() {
+    return 'HomeState.activeTicker(activeTicker: $activeTicker)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$HomeActiveTickerImpl &&
+            (identical(other.activeTicker, activeTicker) ||
+                other.activeTicker == activeTicker));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, activeTicker);
+
+  /// Create a copy of HomeState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$HomeActiveTickerImplCopyWith<_$HomeActiveTickerImpl> get copyWith =>
+      __$$HomeActiveTickerImplCopyWithImpl<_$HomeActiveTickerImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() loading,
+    required TResult Function() error,
+    required TResult Function(List<TickerEntity> tickets) success,
+    required TResult Function(TickerEntity activeTicker) activeTicker,
+  }) {
+    return activeTicker(this.activeTicker);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? loading,
+    TResult? Function()? error,
+    TResult? Function(List<TickerEntity> tickets)? success,
+    TResult? Function(TickerEntity activeTicker)? activeTicker,
+  }) {
+    return activeTicker?.call(this.activeTicker);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? loading,
+    TResult Function()? error,
+    TResult Function(List<TickerEntity> tickets)? success,
+    TResult Function(TickerEntity activeTicker)? activeTicker,
+    required TResult orElse(),
+  }) {
+    if (activeTicker != null) {
+      return activeTicker(this.activeTicker);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(HomeLoading value) loading,
+    required TResult Function(HomeError value) error,
+    required TResult Function(HomeSuccess value) success,
+    required TResult Function(HomeActiveTicker value) activeTicker,
+  }) {
+    return activeTicker(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(HomeLoading value)? loading,
+    TResult? Function(HomeError value)? error,
+    TResult? Function(HomeSuccess value)? success,
+    TResult? Function(HomeActiveTicker value)? activeTicker,
+  }) {
+    return activeTicker?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(HomeLoading value)? loading,
+    TResult Function(HomeError value)? error,
+    TResult Function(HomeSuccess value)? success,
+    TResult Function(HomeActiveTicker value)? activeTicker,
+    required TResult orElse(),
+  }) {
+    if (activeTicker != null) {
+      return activeTicker(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class HomeActiveTicker extends HomeState {
+  const factory HomeActiveTicker(final TickerEntity activeTicker) =
+      _$HomeActiveTickerImpl;
+  const HomeActiveTicker._() : super._();
+
+  TickerEntity get activeTicker;
+
+  /// Create a copy of HomeState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$HomeActiveTickerImplCopyWith<_$HomeActiveTickerImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

@@ -60,7 +60,7 @@ class TickerTail extends StatelessWidget {
     return CustomInkwell(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 8.r),
+        padding: EdgeInsets.symmetric(vertical: 8.r, horizontal: 16.r),
         child: Row(
           children: [
             Container(

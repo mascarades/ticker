@@ -23,6 +23,7 @@ class _ActiveTickerPageState extends State<ActiveTickerPage> {
   DateTime get _currentTime => DateTime.now();
 
   DateTime? get _endTime => widget.entity.executions.lastOrNull?.endedAt;
+  // DateTime? get _endTime => widget.entity.duration;
 
   String get _formattedTime {
     final endTime = _endTime ?? DateTime.now();
@@ -68,6 +69,21 @@ class _ActiveTickerPageState extends State<ActiveTickerPage> {
         children: [
           Center(
             child: Text('Active Ticker Page'),
+          ),
+          SizedBox(height: 20),
+          Text(
+            'Ticker Name: ${widget.entity.name}',
+            style: TextStyle(fontSize: 24),
+          ),
+          SizedBox(height: 10),
+          Text(
+            'Ticker Description: ${widget.entity.description ?? 'No description'}',
+            style: TextStyle(fontSize: 18),
+          ),
+          SizedBox(height: 20),
+          Text(
+            'Time Elapsed: $_formattedTime',
+            style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
           ),
         ],
       ),

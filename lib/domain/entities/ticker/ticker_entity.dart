@@ -19,4 +19,10 @@ extension TickerEntityExtension on TickerEntity {
   DateTime? get endOfActiveTicker {
     return executions.lastOrNull?.endedAt;
   }
+
+  bool get isActive {
+    if (executions.isEmpty) return false;
+    final now = DateTime.now();
+    return endOfActiveTicker!.isAfter(now);
+  }
 }

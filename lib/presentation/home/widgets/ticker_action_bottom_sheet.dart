@@ -37,8 +37,14 @@ class TickerActionBottomSheet extends StatelessWidget {
     );
   }
 
-  Widget _buildRow(BuildContext context, String title, Widget icon, VoidCallback onTap) {
+  Widget _buildRow(
+    BuildContext context,
+    String title,
+    Widget icon,
+    VoidCallback onTap,
+  ) {
     return CustomInkwell(
+      borderRadius: BorderRadius.circular(8),
       onTap: () {
         onTap();
         context.router.pop();
