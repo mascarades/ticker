@@ -30,7 +30,7 @@ import 'package:flutter/material.dart' as _i11;
 /// [_i1.AchievementPage]
 class AchievementRoute extends _i9.PageRouteInfo<void> {
   const AchievementRoute({List<_i9.PageRouteInfo>? children})
-    : super(AchievementRoute.name, initialChildren: children);
+      : super(AchievementRoute.name, initialChildren: children);
 
   static const String name = 'AchievementRoute';
 
@@ -50,10 +50,10 @@ class ActiveTickerRoute extends _i9.PageRouteInfo<ActiveTickerRouteArgs> {
     _i11.Key? key,
     List<_i9.PageRouteInfo>? children,
   }) : super(
-         ActiveTickerRoute.name,
-         args: ActiveTickerRouteArgs(entity: entity, key: key),
-         initialChildren: children,
-       );
+          ActiveTickerRoute.name,
+          args: ActiveTickerRouteArgs(entity: entity, key: key),
+          initialChildren: children,
+        );
 
   static const String name = 'ActiveTickerRoute';
 
@@ -77,13 +77,23 @@ class ActiveTickerRouteArgs {
   String toString() {
     return 'ActiveTickerRouteArgs{entity: $entity, key: $key}';
   }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! ActiveTickerRouteArgs) return false;
+    return entity == other.entity && key == other.key;
+  }
+
+  @override
+  int get hashCode => entity.hashCode ^ key.hashCode;
 }
 
 /// generated route for
 /// [_i3.AddTickerPage]
 class AddTickerRoute extends _i9.PageRouteInfo<void> {
   const AddTickerRoute({List<_i9.PageRouteInfo>? children})
-    : super(AddTickerRoute.name, initialChildren: children);
+      : super(AddTickerRoute.name, initialChildren: children);
 
   static const String name = 'AddTickerRoute';
 
@@ -99,7 +109,7 @@ class AddTickerRoute extends _i9.PageRouteInfo<void> {
 /// [_i4.AuthPage]
 class AuthRoute extends _i9.PageRouteInfo<void> {
   const AuthRoute({List<_i9.PageRouteInfo>? children})
-    : super(AuthRoute.name, initialChildren: children);
+      : super(AuthRoute.name, initialChildren: children);
 
   static const String name = 'AuthRoute';
 
@@ -115,7 +125,7 @@ class AuthRoute extends _i9.PageRouteInfo<void> {
 /// [_i5.HomePage]
 class HomeRoute extends _i9.PageRouteInfo<void> {
   const HomeRoute({List<_i9.PageRouteInfo>? children})
-    : super(HomeRoute.name, initialChildren: children);
+      : super(HomeRoute.name, initialChildren: children);
 
   static const String name = 'HomeRoute';
 
@@ -131,7 +141,7 @@ class HomeRoute extends _i9.PageRouteInfo<void> {
 /// [_i6.LoginPage]
 class LoginRoute extends _i9.PageRouteInfo<void> {
   const LoginRoute({List<_i9.PageRouteInfo>? children})
-    : super(LoginRoute.name, initialChildren: children);
+      : super(LoginRoute.name, initialChildren: children);
 
   static const String name = 'LoginRoute';
 
@@ -147,7 +157,7 @@ class LoginRoute extends _i9.PageRouteInfo<void> {
 /// [_i7.SplashScreen]
 class SplashRoute extends _i9.PageRouteInfo<void> {
   const SplashRoute({List<_i9.PageRouteInfo>? children})
-    : super(SplashRoute.name, initialChildren: children);
+      : super(SplashRoute.name, initialChildren: children);
 
   static const String name = 'SplashRoute';
 
@@ -163,7 +173,7 @@ class SplashRoute extends _i9.PageRouteInfo<void> {
 /// [_i8.WelcomePage]
 class WelcomeRoute extends _i9.PageRouteInfo<void> {
   const WelcomeRoute({List<_i9.PageRouteInfo>? children})
-    : super(WelcomeRoute.name, initialChildren: children);
+      : super(WelcomeRoute.name, initialChildren: children);
 
   static const String name = 'WelcomeRoute';
 

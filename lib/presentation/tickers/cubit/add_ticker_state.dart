@@ -3,7 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'add_ticker_state.freezed.dart';
 
 @freezed
-class AddTickerState with _$AddTickerState {
+sealed class AddTickerState with _$AddTickerState {
   const AddTickerState._();
   const factory AddTickerState.initial() = AddTickerInitial;
   const factory AddTickerState.loading() = AddTickerLoading;

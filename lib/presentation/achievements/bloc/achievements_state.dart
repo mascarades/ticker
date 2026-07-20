@@ -4,7 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'achievements_state.freezed.dart';
 
 @freezed
-class AchievementsState with _$AchievementsState {
+sealed class AchievementsState with _$AchievementsState {
   const AchievementsState._();
 
   const factory AchievementsState.loading({

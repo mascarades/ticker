@@ -1,5 +1,5 @@
-// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format width=80
 
 // **************************************************************************
 // InjectableConfigGenerator
@@ -51,26 +51,26 @@ extension GetItInjectableX on _i174.GetIt {
         () => registerModule.firebaseFirestore);
     gh.lazySingleton<_i816.AchievementRepository>(
         () => _i759.AchievementsRepositoryImpl());
-    gh.factory<_i67.AchievementsBloc>(() => _i67.AchievementsBloc(
-        achievementRepository: gh<_i816.AchievementRepository>()));
-    gh.lazySingleton<_i1073.AuthRepository>(() => _i675.AuthRepositoryImpl());
     gh.lazySingleton<_i719.TickerFireDataSource>(
         () => _i719.TickerFireDataSource(
               gh<_i974.FirebaseFirestore>(),
               gh<_i59.FirebaseAuth>(),
             ));
+    gh.factory<_i67.AchievementsBloc>(() => _i67.AchievementsBloc(
+        achievementRepository: gh<_i816.AchievementRepository>()));
     gh.lazySingleton<_i948.TickerRepository>(
         () => _i443.TickerRepositoryImpl(gh<_i719.TickerFireDataSource>()));
+    gh.lazySingleton<_i1073.AuthRepository>(() => _i675.AuthRepositoryImpl());
     gh.factory<_i762.SplashCubit>(
         () => _i762.SplashCubit(gh<_i1073.AuthRepository>()));
-    gh.factory<_i329.AuthBloc>(
-        () => _i329.AuthBloc(authRepository: gh<_i1073.AuthRepository>()));
-    gh.factory<_i727.WelcomeBloc>(
-        () => _i727.WelcomeBloc(authRepository: gh<_i1073.AuthRepository>()));
     gh.factory<_i288.HomeCubit>(
         () => _i288.HomeCubit(gh<_i948.TickerRepository>()));
     gh.factory<_i909.AddTickerCubit>(
         () => _i909.AddTickerCubit(gh<_i948.TickerRepository>()));
+    gh.factory<_i329.AuthBloc>(
+        () => _i329.AuthBloc(authRepository: gh<_i1073.AuthRepository>()));
+    gh.factory<_i727.WelcomeBloc>(
+        () => _i727.WelcomeBloc(authRepository: gh<_i1073.AuthRepository>()));
     return this;
   }
 }
